@@ -1,0 +1,10 @@
+# Archives
+*.zip
+*.tar.gz
+*.tar.bz2
+
+# Temporary patch scripts
+backend/check_fi.php
+backend/seo_check_temp.php
+backend/import-blog-seo.php
+backend/run-migrations.php
