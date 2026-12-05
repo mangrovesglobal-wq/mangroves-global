@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\SupplierPartnershipReceived;
 use App\Models\SupplierPartnershipEnquiry;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class SupplierPartnershipApiController extends Controller
 {
@@ -45,6 +47,9 @@ class SupplierPartnershipApiController extends Controller
         $validated['status'] = 'new';
 
         $enquiry = SupplierPartnershipEnquiry::create($validated);
+
+        $adminEmail = config('mail.admin_to', env('ADMIN_NOTIFICATION_EMAIL', 'mangrovesglobal@gmail.com'));
+        Mail::to($adminEmail)->send(new SupplierPartnershipReceived($enquiry));
 
         return response()->json([
             'success' => true,

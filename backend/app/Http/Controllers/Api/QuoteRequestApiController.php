@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\QuoteRequestReceived;
 use App\Models\QuoteRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class QuoteRequestApiController extends Controller
 {
@@ -23,6 +25,9 @@ class QuoteRequestApiController extends Controller
         $validated['status'] = 'new';
 
         $quoteRequest = QuoteRequest::create($validated);
+
+        $adminEmail = config('mail.admin_to', env('ADMIN_NOTIFICATION_EMAIL', 'mangrovesglobal@gmail.com'));
+        Mail::to($adminEmail)->send(new QuoteRequestReceived($quoteRequest));
 
         return response()->json([
             'success' => true,
