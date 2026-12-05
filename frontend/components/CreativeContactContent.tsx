@@ -68,6 +68,8 @@ export default function CreativeContactContent() {
         setFormStatus("success");
         form.reset();
         setCharCount(0);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "lead_form_submit", form_division: "creative", form_type: "quote_request" });
         setSelectedService("");
       } else {
         setFormStatus("error");

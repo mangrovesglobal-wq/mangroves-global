@@ -100,7 +100,7 @@ export default function TradingContactContent() {
         }),
       });
       const result = await res.json();
-      if (res.ok && result.success) { setFormStatus("success"); form.reset(); }
+      if (res.ok && result.success) { setFormStatus("success"); form.reset(); window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "lead_form_submit", form_division: "trading", form_type: "quote_request" }); }
       else setFormStatus("error");
     } catch { setFormStatus("error"); }
   }

@@ -97,6 +97,8 @@ export default function BecomePartnerContent() {
       if (response.ok && result?.success) {
         setFormStatus("success");
         form.reset();
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "lead_form_submit", form_division: "trading", form_type: "supplier_partnership" });
       } else {
         setFormStatus("error");
       }

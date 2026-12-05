@@ -160,7 +160,7 @@ export default function CreativeServicesContent() {
         body: JSON.stringify(payload),
       });
       const result = await response.json();
-      if (response.ok && result.success) { setFormStatus("success"); form.reset(); }
+      if (response.ok && result.success) { setFormStatus("success"); form.reset(); window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "lead_form_submit", form_division: "creative", form_type: "quote_request" }); }
       else setFormStatus("error");
     } catch { setFormStatus("error"); }
   }
