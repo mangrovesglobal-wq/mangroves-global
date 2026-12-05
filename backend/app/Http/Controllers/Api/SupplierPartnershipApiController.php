@@ -48,7 +48,7 @@ class SupplierPartnershipApiController extends Controller
 
         $enquiry = SupplierPartnershipEnquiry::create($validated);
 
-        $adminEmail = config('mail.admin_to', env('ADMIN_NOTIFICATION_EMAIL', 'mangrovesglobal@gmail.com'));
+        $adminEmail = config('mail.admin_to', env('ADMIN_NOTIFICATION_EMAIL', 'info@mangrovesglobal.com'));
         Mail::to($adminEmail)->send(new SupplierPartnershipReceived($enquiry));
 
         return response()->json([

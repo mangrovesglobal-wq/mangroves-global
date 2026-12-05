@@ -26,7 +26,7 @@ class QuoteRequestApiController extends Controller
 
         $quoteRequest = QuoteRequest::create($validated);
 
-        $adminEmail = config('mail.admin_to', env('ADMIN_NOTIFICATION_EMAIL', 'mangrovesglobal@gmail.com'));
+        $adminEmail = config('mail.admin_to', env('ADMIN_NOTIFICATION_EMAIL', 'info@mangrovesglobal.com'));
         Mail::to($adminEmail)->send(new QuoteRequestReceived($quoteRequest));
 
         return response()->json([
