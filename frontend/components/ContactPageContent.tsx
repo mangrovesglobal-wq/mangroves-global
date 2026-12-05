@@ -164,6 +164,20 @@ export default function ContactPageContent() {
         </div>
       </main>
 
+      {/* Google Maps */}
+      <section className="w-full h-80 sm:h-96 lg:h-[480px]">
+        <iframe
+          src="https://maps.google.com/maps?q=Al+Hamra+Industrial+Zone,+Ras+Al+Khaimah,+UAE&output=embed"
+          width="100%"
+          height="100%"
+          style={{ border: 0, display: "block" }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title="Mangroves Global — Al Hamra Industrial Zone, Ras Al Khaimah"
+        />
+      </section>
+
       <SiteFooter />
     </div>
   );
