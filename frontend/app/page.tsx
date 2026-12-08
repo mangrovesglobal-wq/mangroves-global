@@ -20,9 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 const companies = [
   {
     key: "trading",
-    name: "Trading Company",
-    tagline: "Source. Trade. Connect.",
-    desc: "Connecting quality commodities and agricultural products with businesses and markets across borders.",
+    name: "Trading",
+    tagline: "Your UAE Buyer. Your Market Entry.",
+    desc: "We source, buy and distribute quality commodities — connecting exporters from around the world directly with UAE and GCC buyers.",
     cta: "Explore Trading",
     href: "/trading",
     tone: "bg-mangrove-900",
@@ -30,8 +30,8 @@ const companies = [
   {
     key: "logistics",
     name: "Logistics",
-    tagline: "Smart Logistics. Connected Supply Chains.",
-    desc: "Coordinating reliable movement of goods through connected freight and supply-chain partners.",
+    tagline: "Move It. Clear It. Deliver It.",
+    desc: "We coordinate the entire movement — sea freight, air cargo, customs clearance and last-mile delivery — so your goods reach UAE on time.",
     cta: "Explore Logistics",
     href: "/logistics",
     tone: "bg-mangrove-500",
@@ -39,8 +39,8 @@ const companies = [
   {
     key: "creative",
     name: "Digital & Creative",
-    tagline: "Ideas. Digital. Growth.",
-    desc: "Building brands, digital experiences and creative work that help businesses connect and grow.",
+    tagline: "Be Seen. Be Trusted. Grow.",
+    desc: "We build the digital presence and brand identity that makes your products visible and trusted in the UAE and GCC market.",
     cta: "Explore Digital",
     href: "/creative",
     tone: "bg-[#a97a3c]",
@@ -170,7 +170,7 @@ export default async function HomePage() {
             </h1>
 
             <p className="reveal max-w-2xl mx-auto text-slate-300 text-base sm:text-lg font-light leading-relaxed mb-10" style={{ animationDelay: "0.4s" }}>
-              A diversified business group connecting trade, logistics and digital creativity across markets.
+              Your end-to-end partner for the UAE market — connecting exporters worldwide with buyers, freight solutions and brand presence, all under one roof.
             </p>
 
             <div className="reveal flex flex-col sm:flex-row items-center justify-center gap-4" style={{ animationDelay: "0.52s" }}>
@@ -199,10 +199,10 @@ export default async function HomePage() {
           <Reveal className="max-w-3xl mx-auto text-center">
             <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold">Who Is Mangroves Global</span>
             <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-mangrove-900 mt-4 leading-snug">
-              One group, three capabilities — sourcing, moving and building for businesses across India, the UAE and the GCC.
+              One partner. Every step from origin to UAE market.
             </h2>
             <p className="text-mangrove-800/60 leading-relaxed mt-6 max-w-xl mx-auto">
-              Mangroves Global brings together trading, logistics and digital capabilities under one UAE-headquartered group — each division run by its own specialists, connected by a shared standard of coordination.
+              Wherever you export from — India, Southeast Asia, Africa or beyond — reaching the UAE takes more than finding a buyer. It takes freight coordination, market knowledge and a brand that earns trust locally. Mangroves Global brings all of that together: an integrated network of trading, logistics and digital capabilities that work as one.
             </p>
           </Reveal>
         </section>
@@ -213,10 +213,10 @@ export default async function HomePage() {
             <Reveal className="max-w-2xl mx-auto text-center mb-16">
               <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold">Our Companies</span>
               <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-mangrove-900 mt-4 leading-tight">
-                Three Capabilities.<br />One Connected Vision.
+                Every Stage.<br />One Connection.
               </h2>
               <p className="text-mangrove-800/60 leading-relaxed mt-5">
-                Independent business divisions connected by a common philosophy: creating value through markets, movement and meaningful digital experiences.
+                From the moment your goods leave their origin to the moment they reach UAE consumers — Mangroves Global is there as your buyer, your freight coordinator and your market builder.
               </p>
             </Reveal>
 
@@ -257,18 +257,70 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ABOUT / PHILOSOPHY TEASER */}
+        {/* THE EXPORT JOURNEY */}
         <section className="py-20 sm:py-28 px-6 lg:px-16 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <Reveal className="text-center mb-14">
+              <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold">How It Works</span>
+              <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-mangrove-900 mt-4 leading-snug">
+                The complete export journey — handled.
+              </h2>
+              <p className="text-mangrove-800/60 leading-relaxed mt-4 max-w-xl mx-auto">
+                Most exporters manage a buyer, a freight forwarder and a local agency separately. With Mangroves Global, it&apos;s one relationship — one point of contact across every stage.
+              </p>
+            </Reveal>
+            <div className="grid sm:grid-cols-3 gap-0 relative">
+              {[
+                {
+                  step: "01",
+                  label: "Find Your Buyer",
+                  division: "Trading",
+                  desc: "We act as your UAE buyer and distribution partner — sourcing directly from exporters and connecting to GCC demand.",
+                  href: "/trading",
+                },
+                {
+                  step: "02",
+                  label: "Move Your Goods",
+                  division: "Logistics",
+                  desc: "We coordinate sea, air and road freight, handle customs clearance and manage last-mile delivery into the UAE.",
+                  href: "/logistics",
+                },
+                {
+                  step: "03",
+                  label: "Build Your Market",
+                  division: "Digital & Creative",
+                  desc: "We build the brand presence, digital visibility and marketing that makes your products trusted by UAE consumers.",
+                  href: "/creative",
+                },
+              ].map((item, i) => (
+                <Reveal key={item.step} delay={i * 100}>
+                  <Link href={item.href} className="group relative block p-8 border border-mangrove-100 hover:border-mangrove-accent/40 hover:bg-mangrove-50 transition-all duration-300 first:rounded-l-2xl last:rounded-r-2xl">
+                    <div className="text-5xl font-bold text-mangrove-100 group-hover:text-mangrove-accent/20 transition-colors mb-4 font-serif">{item.step}</div>
+                    <span className="text-[10px] uppercase tracking-widest font-semibold text-mangrove-accent">{item.division}</span>
+                    <h3 className="font-serif text-lg font-semibold text-mangrove-900 mt-1 mb-3">{item.label}</h3>
+                    <p className="text-sm text-mangrove-800/60 leading-relaxed">{item.desc}</p>
+                    <span className="inline-flex items-center mt-4 text-xs uppercase tracking-widest font-semibold text-mangrove-800/40 group-hover:text-mangrove-accent transition-colors">
+                      Learn more →
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT / PHILOSOPHY TEASER */}
+        <section className="py-20 sm:py-28 px-6 lg:px-16 bg-mangrove-900">
           <Reveal className="max-w-3xl mx-auto text-center">
             <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold">About Us</span>
-            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-mangrove-900 mt-4 leading-snug">
-              Direct relationships. Honest communication. One standard across three divisions.
+            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-white mt-4 leading-snug">
+              One relationship replaces many.
             </h2>
-            <p className="text-mangrove-800/60 leading-relaxed mt-6 max-w-xl mx-auto">
-              Our philosophy, mission and approach all come down to the same idea: fewer layers between us and the people we work with, and no promises we can&apos;t stand behind.
+            <p className="text-slate-300 leading-relaxed mt-6 max-w-xl mx-auto">
+              We built Mangroves Global because exporters entering the UAE shouldn&apos;t need to manage three different partners across the same journey. One conversation with us covers your trading, your freight and your market presence — with the same standard of honesty and delivery across all of it.
             </p>
-            <Link href="/about" className="inline-flex items-center mt-8 text-xs uppercase tracking-widest font-semibold text-mangrove-900 hover:text-mangrove-accent transition-colors">
-              Learn About Us →
+            <Link href="/about" className="inline-flex items-center mt-8 text-xs uppercase tracking-widest font-semibold text-mangrove-accent hover:text-white transition-colors">
+              Our Story →
             </Link>
           </Reveal>
         </section>
@@ -299,14 +351,14 @@ export default async function HomePage() {
         </section>
 
         {/* LET'S CONNECT */}
-        <section className="py-24 sm:py-32 px-6 lg:px-16 bg-mangrove-900 text-center">
+        <section className="py-24 sm:py-32 px-6 lg:px-16 bg-white text-center border-t border-mangrove-100">
           <Reveal className="max-w-2xl mx-auto">
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-white mb-6">Let&apos;s Connect.</h2>
-            <p className="text-slate-300 leading-relaxed mb-10">
-              Whether you&apos;re looking to source products, coordinate movement across markets, or build your digital presence, we&apos;d like to hear from you.
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-mangrove-900 mb-6">Ready to enter the UAE market?</h2>
+            <p className="text-mangrove-800/60 leading-relaxed mb-10">
+              Tell us what you export, where you&apos;re shipping from, and what you need — we&apos;ll show you how Mangroves Global connects the rest.
             </p>
-            <Link href="/contact" className="inline-flex px-10 py-4 bg-mangrove-accent text-mangrove-900 hover:bg-white transition-colors duration-300 rounded-full font-semibold text-xs tracking-widest uppercase">
-              Let&apos;s Connect
+            <Link href="/contact" className="inline-flex px-10 py-4 bg-mangrove-accent text-mangrove-900 hover:bg-mangrove-900 hover:text-mangrove-accent transition-colors duration-300 rounded-full font-semibold text-xs tracking-widest uppercase">
+              Start the Conversation →
             </Link>
           </Reveal>
         </section>

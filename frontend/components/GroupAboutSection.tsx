@@ -50,10 +50,10 @@ export default function GroupAboutSection({ currentDivision }: { currentDivision
             About The Group
           </span>
           <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-mangrove-900 leading-snug">
-            Mangroves Global —<br />Different disciplines. One way of working.
+            Mangroves Global —<br />Your one-stop partner for the UAE market.
           </h2>
           <p className="text-mangrove-800/60 leading-relaxed text-sm sm:text-base max-w-md">
-            Mangroves Global brings together trading, logistics and creative capabilities under one practical philosophy: build strong relationships, understand what matters, and deliver with purpose. Headquartered in the UAE with operational roots in India, the group connects origin-based supply chains, coordinated freight, and digital growth services.
+            Exporters entering the UAE typically manage a buyer, a freight forwarder and a local agency — three separate relationships across the same journey. Mangroves Global brings that into one: trading, logistics and digital capabilities that interconnect, so your path from origin to UAE market is handled by a single trusted partner.
           </p>
           <Link
             href="/about"
