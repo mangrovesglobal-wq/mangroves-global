@@ -218,7 +218,7 @@ export default function AboutPage() {
             <Reveal className="max-w-2xl mb-14">
               <span className="text-xs uppercase tracking-[0.25em] text-mangrove-accent font-semibold mb-3 block">What We Do</span>
               <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-mangrove-900 leading-tight mb-5">
-                Three capabilities. Different needs. One connected approach.
+                Multiple capabilities. One connected approach.
               </h2>
               <p className="text-mangrove-800/60 text-lg leading-relaxed">
                 Our divisions operate independently or together, tailored to what your business needs at any given stage.
