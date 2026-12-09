@@ -2,6 +2,29 @@ import type { Metadata } from "next";
 import CreativeServicesContent from "@/components/CreativeServicesContent";
 import { getSeoMetadata } from "@/lib/getSeoMetadata";
 
+type CmsService = {
+  name: string;
+  slug: string;
+  icon: string | null;
+  short_description: string | null;
+  sort_order: number;
+};
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.mangrovesglobal.com";
+
+async function getCreativeServices(): Promise<CmsService[]> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/services?division=creative`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    return json.data || [];
+  } catch {
+    return [];
+  }
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   return getSeoMetadata("creative-services", {
     title: "Creative Services | Advertising, Digital Marketing, Branding & Web — UAE",
@@ -38,11 +61,13 @@ const jsonLd = {
   ],
 };
 
-export default function CreativeServicesPage() {
+export default async function CreativeServicesPage() {
+  const cmsServices = await getCreativeServices();
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <CreativeServicesContent />
+      <CreativeServicesContent cmsServices={cmsServices.length > 0 ? cmsServices : undefined} />
     </>
   );
 }

@@ -9,11 +9,18 @@ import SiteFooter from "@/components/SiteFooter";
 import Reveal from "./Reveal";
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.mangrovesglobal.com";
 
-const services = [
+type CmsService = {
+  name: string;
+  slug: string;
+  icon: string | null;
+  short_description: string | null;
+  sort_order: number;
+};
+
+const FALLBACK_SERVICES = [
   {
-    num: "01",
-    title: "Advertising & Communication",
     slug: "advertising",
+    title: "Advertising & Communication",
     icon: "/images/icons/advertising-icon.png",
     tagline: "Campaigns built around objectives, not output.",
     desc: "We start with your business goal — then build the campaign strategy, messaging frameworks and creative execution that delivers it. Every touchpoint consistent. Every channel chosen for a reason.",
@@ -27,9 +34,8 @@ const services = [
     color: "#1C3A24",
   },
   {
-    num: "02",
-    title: "Digital Marketing",
     slug: "digital-marketing",
+    title: "Digital Marketing",
     icon: "/images/icons/digital-marketing-icon.png",
     tagline: "Visibility, engagement and conversion — measurable from day one.",
     desc: "SEO that improves your organic reach. Social media that builds an audience. Paid digital that converts. We manage the whole digital marketing function so you can focus on the business.",
@@ -43,9 +49,8 @@ const services = [
     color: "#0D2A1A",
   },
   {
-    num: "03",
-    title: "Branding & Creative",
     slug: "branding",
+    title: "Branding & Creative",
     icon: "/images/icons/branding-icon.png",
     tagline: "A brand that holds together across every touchpoint.",
     desc: "From naming and strategy to visual identity and packaging — we build brand foundations that stay consistent as your business grows. Not just a logo, but a brand that means something.",
@@ -59,9 +64,8 @@ const services = [
     color: "#1A2E22",
   },
   {
-    num: "04",
-    title: "Content & Production",
     slug: "content-production",
+    title: "Content & Production",
     icon: "/images/icons/content-production-icon.png",
     tagline: "Content that fills your campaigns with actual substance.",
     desc: "Copywriting, photography, video and motion graphics — the material that makes campaigns work. We produce on-brand content across every format so your marketing never runs dry.",
@@ -75,9 +79,8 @@ const services = [
     color: "#132214",
   },
   {
-    num: "05",
-    title: "Web & Digital Experiences",
     slug: "web-development",
+    title: "Web & Digital Experiences",
     icon: "/images/icons/web-development-icon.png",
     tagline: "Fast, beautiful websites built to convert.",
     desc: "Corporate sites, landing pages and digital experiences built around a single goal: turning visitors into leads. SEO-structured, mobile-first, and built with a CMS you can actually use.",
@@ -91,6 +94,27 @@ const services = [
     color: "#0E2018",
   },
 ];
+
+const PANEL_COLORS = ["#1C3A24", "#0D2A1A", "#1A2E22", "#132214", "#0E2018", "#1E3828", "#112618"];
+
+function buildServices(cmsServices?: CmsService[]) {
+  if (!cmsServices || cmsServices.length === 0) {
+    return FALLBACK_SERVICES.map((f, i) => ({ ...f, num: String(i + 1).padStart(2, "0") }));
+  }
+  return cmsServices.map((cms, i) => {
+    const fb = FALLBACK_SERVICES.find((s) => s.slug === cms.slug);
+    return {
+      num: String(i + 1).padStart(2, "0"),
+      title: cms.name,
+      slug: cms.slug,
+      icon: cms.icon || fb?.icon || "/images/icons/advertising-icon.png",
+      tagline: fb?.tagline ?? cms.name,
+      desc: cms.short_description || fb?.desc || "",
+      offerings: fb?.offerings ?? [],
+      color: fb?.color ?? PANEL_COLORS[i % PANEL_COLORS.length],
+    };
+  });
+}
 
 
 function useSideReveal(count: number) {
@@ -119,7 +143,8 @@ function useSideReveal(count: number) {
   return { refs, visible };
 }
 
-export default function CreativeServicesContent() {
+export default function CreativeServicesContent({ cmsServices }: { cmsServices?: CmsService[] }) {
+  const services = buildServices(cmsServices);
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const { refs: panelRefs, visible: panelVisible } = useSideReveal(services.length * 2);
 
@@ -136,7 +161,7 @@ export default function CreativeServicesContent() {
   // ── Stats count-up ────────────────────────────────────────────────────────
   const statsRef     = useRef<HTMLDivElement>(null);
   const [statsInView, setStatsInView] = useState(false);
-  const statsTargets   = [200, 5, 8, 5];
+  const statsTargets   = [200, services.length, 8, 5];
   const statsSuffixes  = ["+", "", "+", ""];
   const [counts, setCounts] = useState([0, 0, 0, 0]);
 
@@ -331,7 +356,7 @@ export default function CreativeServicesContent() {
                 border: "1px solid rgba(242,201,76,0.35)", background: "rgba(242,201,76,0.07)", color: "#F2C94C",
                 animation: "wordRise 0.65s cubic-bezier(0.22,1,0.36,1) 450ms both",
               }}>
-              5 Service Verticals &nbsp;✦&nbsp; Creative Division
+              {services.length} Service Verticals &nbsp;✦&nbsp; Creative Division
             </div>
 
             {/* Headline — word by word rise */}

@@ -9,11 +9,21 @@ use Illuminate\Support\Str;
 
 class ServiceController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $services = Service::orderBy('division')->orderBy('sort_order')->paginate(20);
+        $division = $request->get('division', 'creative');
+        if (!in_array($division, ['creative', 'logistics'])) {
+            $division = 'creative';
+        }
 
-        return view('services.index', compact('services'));
+        $services = Service::where('division', $division)
+            ->orderBy('sort_order')
+            ->paginate(20);
+
+        $creativCount  = Service::where('division', 'creative')->count();
+        $logisticsCount = Service::where('division', 'logistics')->count();
+
+        return view('services.index', compact('services', 'division', 'creativCount', 'logisticsCount'));
     }
 
     public function create()
