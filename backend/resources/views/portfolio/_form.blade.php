@@ -82,3 +82,96 @@
         </div>
     </div>
 </div>
+
+{{-- ── CASE STUDY DETAILS ──────────────────────────────────────────────────── --}}
+<div class="bg-white border border-mangrove-100 rounded-2xl p-8 space-y-6">
+    <div>
+        <h3 class="font-serif text-lg font-semibold text-mangrove-900">Case Study Content</h3>
+        <p class="text-xs text-mangrove-800/50 mt-1">These fields power the individual case study page. Slug must match the URL (e.g. <code class="bg-mangrove-50 px-1 rounded">strandbio</code>).</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+            <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Slug <span class="text-mangrove-800/35 normal-case tracking-normal font-normal">— must match the URL path</span></label>
+            <input type="text" name="slug" value="{{ $val('slug') }}" placeholder="e.g. strandbio, ettara, zaincart" class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm font-mono">
+        </div>
+        <div>
+            <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Subtitle <span class="text-mangrove-800/35 normal-case tracking-normal font-normal">— shown under the hero title</span></label>
+            <input type="text" name="subtitle" value="{{ $val('subtitle') }}" placeholder="A short description of the project…" class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm">
+        </div>
+    </div>
+
+    <div>
+        <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Overview / The Brief <span class="text-mangrove-800/35 normal-case tracking-normal font-normal">— main case study description</span></label>
+        <textarea name="overview" rows="5" placeholder="Describe the project, the brief, and the approach…" class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm resize-y">{{ $val('overview') }}</textarea>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-5">
+        <div>
+            <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Client Name</label>
+            <input type="text" name="client_name" value="{{ $val('client_name') }}" placeholder="e.g. Strand Biolife" class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm">
+        </div>
+        <div>
+            <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Year</label>
+            <input type="text" name="year" value="{{ $val('year') }}" placeholder="e.g. 2024" class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm">
+        </div>
+        <div>
+            <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Services Provided</label>
+            <input type="text" name="services_provided" value="{{ $val('services_provided') }}" placeholder="e.g. Branding · Website · Packaging" class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm">
+        </div>
+    </div>
+
+    <div>
+        <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Hero Image <span class="text-mangrove-800/35 normal-case tracking-normal font-normal">— full-bleed hero on the case study page</span></label>
+        @if ($project?->hero_image)
+            <img src="{{ Storage::url($project->hero_image) }}" alt="" class="w-full max-w-sm h-40 object-cover rounded-xl border border-mangrove-100 mb-2">
+        @endif
+        <input type="file" name="hero_image" accept="image/*" class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm bg-white">
+    </div>
+</div>
+
+{{-- ── SEO ─────────────────────────────────────────────────────────────────── --}}
+<div class="bg-white border border-mangrove-100 rounded-2xl p-8 space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <h3 class="font-serif text-lg font-semibold text-mangrove-900">SEO</h3>
+            <p class="text-xs text-mangrove-800/50 mt-1">Basic metadata for this case study page.</p>
+        </div>
+        @if ($project?->slug)
+            <a href="{{ route('seo.edit', 'creative-work-' . $project->slug) }}"
+               class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 border border-mangrove-100 rounded-full text-xs uppercase tracking-widest font-semibold text-mangrove-800/70 hover:text-mangrove-900 hover:border-mangrove-accent transition-colors">
+                Full SEO Editor →
+            </a>
+        @endif
+    </div>
+
+    <div>
+        <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Meta Title <span class="text-mangrove-800/35 normal-case tracking-normal font-normal">(50–60 characters recommended)</span></label>
+        <input type="text" name="meta_title" value="{{ $val('meta_title') }}" maxlength="70"
+            placeholder="e.g. Strand Biolife — Brand Identity | Mangroves Global Creative"
+            class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm">
+    </div>
+
+    <div>
+        <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Meta Description <span class="text-mangrove-800/35 normal-case tracking-normal font-normal">(150–160 characters recommended)</span></label>
+        <textarea name="meta_description" rows="3" maxlength="200"
+            placeholder="Brief summary for Google search results…"
+            class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm resize-none">{{ $val('meta_description') }}</textarea>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+            <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Focus Keyword</label>
+            <input type="text" name="focus_keyword" value="{{ $val('focus_keyword') }}"
+                placeholder="e.g. healthcare brand identity dubai"
+                class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm">
+        </div>
+        <div>
+            <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">OG Image <span class="text-mangrove-800/35 normal-case tracking-normal font-normal">1200×630 px</span></label>
+            @if ($project?->og_image)
+                <img src="{{ Storage::url($project->og_image) }}" alt="" class="w-full max-w-xs h-24 object-cover rounded-xl border border-mangrove-100 mb-2">
+            @endif
+            <input type="file" name="og_image" accept="image/*" class="w-full border border-mangrove-100 rounded-xl px-4 py-3 text-sm bg-white">
+        </div>
+    </div>
+</div>

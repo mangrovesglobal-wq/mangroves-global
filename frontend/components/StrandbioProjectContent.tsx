@@ -2,10 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import DivisionHeader from "@/components/DivisionHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "./Reveal";
+
+export interface PortfolioCmsData {
+  subtitle?: string;
+  overview?: string;
+  services_provided?: string;
+  client_name?: string;
+  year?: string;
+}
 
 const images = [
   { src: "/images/portfolio/strandbio/01.jpg", alt: "Strand Biolife business cards — navy and white dual-sided identity", caption: "Business Identity" },
@@ -31,7 +39,14 @@ const deliverables = [
   "Website Design & Development",
 ];
 
-export default function StrandbioProjectContent() {
+export default function StrandbioProjectContent({ cmsData }: { cmsData?: PortfolioCmsData }) {
+  const subtitle = cmsData?.subtitle ?? "A complete brand identity system for a healthcare diagnostics company — from strategy and visual identity to clinical literature, uniforms and packaging.";
+  const overview = cmsData?.overview ?? "Strand Biolife operates in molecular diagnostics, oncology and cytogenetics — a space where the brand must communicate scientific precision and patient-first care in equal measure. The brief required a complete brand identity system: a distinctive mark, a consistent visual language, and collateral that holds up across clinical environments, outdoor advertising and digital touchpoints.";
+  const servicesList = cmsData?.services_provided
+    ? cmsData.services_provided.split(/[·,]/).map((s) => s.trim()).filter(Boolean)
+    : deliverables;
+  const clientName = cmsData?.client_name ?? "Strand Biolife";
+  const year = cmsData?.year ?? "2023";
   return (
     <div className="bg-white text-mangrove-900 antialiased overflow-x-clip">
       <DivisionHeader division="creative" />
@@ -86,7 +101,7 @@ export default function StrandbioProjectContent() {
               className="text-white/55 text-lg sm:text-xl max-w-2xl"
               style={{ animation: "wordRise 0.7s cubic-bezier(0.22,1,0.36,1) 760ms both" }}
             >
-              A complete brand identity system for a healthcare diagnostics company — from strategy and visual identity to clinical literature, uniforms and packaging.
+              {subtitle}
             </p>
           </div>
         </section>
@@ -95,10 +110,10 @@ export default function StrandbioProjectContent() {
         <section className="bg-mangrove-50 border-b border-mangrove-100">
           <div className="max-w-6xl mx-auto px-6 lg:px-16 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {[
-              { label: "Client", value: "Strand Biolife" },
+              { label: "Client", value: clientName },
               { label: "Industry", value: "Healthcare / Diagnostics" },
               { label: "Services", value: "Branding · Website" },
-              { label: "Tagline", value: "Caring Ahead" },
+              { label: "Year", value: year },
             ].map(({ label, value }) => (
               <div key={label}>
                 <p className="text-[10px] uppercase tracking-widest text-mangrove-800/45 font-semibold mb-1">{label}</p>
@@ -117,7 +132,7 @@ export default function StrandbioProjectContent() {
                 Building a trusted identity for a diagnostics brand entering a credibility-driven market.
               </h2>
               <p className="text-mangrove-800/65 leading-relaxed mb-4">
-                Strand Biolife operates in molecular diagnostics, oncology and cytogenetics — a space where the brand must communicate scientific precision and patient-first care in equal measure. The brief required a complete brand identity system: a distinctive mark, a consistent visual language, and collateral that holds up across clinical environments, outdoor advertising and digital touchpoints.
+                {overview}
               </p>
               <p className="text-mangrove-800/55 leading-relaxed text-sm">
                 The resulting identity uses a deep navy palette anchored by a geometric hourglass-X mark — representing time, precision and progress. The tagline "Caring Ahead" ties the clinical rigour to a human commitment to patient outcomes.
@@ -128,7 +143,7 @@ export default function StrandbioProjectContent() {
             <Reveal>
               <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold block mb-4">Deliverables</span>
               <ul className="space-y-2.5">
-                {deliverables.map((d) => (
+                {servicesList.map((d) => (
                   <li key={d} className="flex items-center gap-3 text-sm text-mangrove-800/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-mangrove-accent shrink-0" />
                     {d}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HeltheeProjectContent from "@/components/HeltheeProjectContent";
+import type { PortfolioCmsData } from "@/components/StrandbioProjectContent";
 import { getSeoMetadata } from "@/lib/getSeoMetadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,11 +34,21 @@ const jsonLd = {
   ],
 };
 
-export default function HeltheeProjectPage() {
+export default async function HeltheeProjectPage() {
+  const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://api.mangrovesglobal.com";
+  let cmsData: PortfolioCmsData | undefined;
+  try {
+    const res = await fetch(`${API_BASE}/api/portfolio-projects/helthee`, { next: { revalidate: 300 } });
+    if (res.ok) {
+      const json = await res.json();
+      if (json?.data) cmsData = json.data;
+    }
+  } catch { /* fall back to hardcoded content */ }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <HeltheeProjectContent />
+      <HeltheeProjectContent cmsData={cmsData} />
     </>
   );
 }

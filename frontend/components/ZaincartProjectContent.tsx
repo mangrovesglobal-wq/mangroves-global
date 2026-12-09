@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import DivisionHeader from "@/components/DivisionHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "./Reveal";
+import type { PortfolioCmsData } from "@/components/StrandbioProjectContent";
 
-const deliverables = [
+const defaultDeliverables = [
   "Brand Identity & Logo",
   "E-Commerce Website Design",
   "Mobile App UI Design",
@@ -15,7 +16,14 @@ const deliverables = [
   "Colour System & Typography",
 ];
 
-export default function ZaincartProjectContent() {
+export default function ZaincartProjectContent({ cmsData }: { cmsData?: PortfolioCmsData }) {
+  const subtitle = cmsData?.subtitle ?? "Brand identity and e-commerce platform for a Qatar-based multi-category shopping destination — from fresh groceries to fashion, all in one app.";
+  const overview = cmsData?.overview ?? "ZainCart needed a brand and digital platform that could hold together a wide product range — fresh groceries, meat and fish, fashion and accessories — under a single, trustworthy identity. The challenge was to create something energetic and commercial without feeling cluttered.";
+  const servicesList = cmsData?.services_provided
+    ? cmsData.services_provided.split(/[·,]/).map((s) => s.trim()).filter(Boolean)
+    : defaultDeliverables;
+  const clientName = cmsData?.client_name ?? "ZainCart";
+  const year = cmsData?.year ?? "2024";
   return (
     <div className="bg-white text-mangrove-900 antialiased overflow-x-clip">
       <DivisionHeader division="creative" />
@@ -65,7 +73,7 @@ export default function ZaincartProjectContent() {
               className="text-white/55 text-lg sm:text-xl max-w-2xl"
               style={{ animation: "wordRise 0.7s cubic-bezier(0.22,1,0.36,1) 760ms both" }}
             >
-              Brand identity and e-commerce platform for a Qatar-based multi-category shopping destination — from fresh groceries to fashion, all in one app.
+              {subtitle}
             </p>
           </div>
         </section>
@@ -74,10 +82,10 @@ export default function ZaincartProjectContent() {
         <section className="bg-mangrove-50 border-b border-mangrove-100">
           <div className="max-w-6xl mx-auto px-6 lg:px-16 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {[
-              { label: "Client", value: "ZainCart" },
+              { label: "Client", value: clientName },
               { label: "Market", value: "Doha, Qatar" },
               { label: "Services", value: "Branding · Website · App" },
-              { label: "Category", value: "E-Commerce / Retail" },
+              { label: "Year", value: year },
             ].map(({ label, value }) => (
               <div key={label}>
                 <p className="text-[10px] uppercase tracking-widest text-mangrove-800/45 font-semibold mb-1">{label}</p>
@@ -96,7 +104,7 @@ export default function ZaincartProjectContent() {
                 Building a cohesive brand and digital platform for Qatar's multi-category shopping experience.
               </h2>
               <p className="text-mangrove-800/65 leading-relaxed mb-4">
-                ZainCart needed a brand and digital platform that could hold together a wide product range — fresh groceries, meat and fish, fashion and accessories — under a single, trustworthy identity. The challenge was to create something energetic and commercial without feeling cluttered.
+                {overview}
               </p>
               <p className="text-mangrove-800/55 leading-relaxed text-sm">
                 The resulting identity uses a bold orange accent to signal energy and value, anchored by clean white space to keep the browsing experience uncluttered. The website and mobile app were designed with category-first navigation, optimised product listing templates and a consistent UI system that scales across hundreds of SKUs.
@@ -106,7 +114,7 @@ export default function ZaincartProjectContent() {
             <Reveal>
               <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold block mb-4">Deliverables</span>
               <ul className="space-y-2.5">
-                {deliverables.map((d) => (
+                {servicesList.map((d) => (
                   <li key={d} className="flex items-center gap-3 text-sm text-mangrove-800/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-mangrove-accent shrink-0" />
                     {d}

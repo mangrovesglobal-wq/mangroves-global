@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import DivisionHeader from "@/components/DivisionHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "./Reveal";
+import type { PortfolioCmsData } from "@/components/StrandbioProjectContent";
 
 const images = [
   {
@@ -25,7 +26,7 @@ const images = [
   },
 ];
 
-const deliverables = [
+const defaultDeliverables = [
   "Brand Strategy & Naming",
   "Visual Identity System",
   "Business Stationery",
@@ -34,7 +35,14 @@ const deliverables = [
   "Website Design & Development",
 ];
 
-export default function HeltheeProjectContent() {
+export default function HeltheeProjectContent({ cmsData }: { cmsData?: PortfolioCmsData }) {
+  const subtitle = cmsData?.subtitle ?? "A warm, clinically credible brand identity for a modern care clinic — built around a distinctive ECG wordmark and a bold magenta palette that stands apart in a category defined by blue and white.";
+  const overview = cmsData?.overview ?? "Helthee Care Clinic needed a brand that broke from the generic blue-and-white healthcare aesthetic without losing clinical credibility. The brief called for an identity that could carry across stationery, medical labelling and pharmaceutical packaging — all touchpoints where the brand had to signal both care and precision.";
+  const servicesList = cmsData?.services_provided
+    ? cmsData.services_provided.split(/[·,]/).map((s) => s.trim()).filter(Boolean)
+    : defaultDeliverables;
+  const clientName = cmsData?.client_name ?? "Helthee Care Clinic";
+  const year = cmsData?.year ?? "2023";
   return (
     <div className="bg-white text-mangrove-900 antialiased overflow-x-clip">
       <DivisionHeader division="creative" />
@@ -84,7 +92,7 @@ export default function HeltheeProjectContent() {
               className="text-white/55 text-lg sm:text-xl max-w-2xl"
               style={{ animation: "wordRise 0.7s cubic-bezier(0.22,1,0.36,1) 760ms both" }}
             >
-              A warm, clinically credible brand identity for a modern care clinic — built around a distinctive ECG wordmark and a bold magenta palette that stands apart in a category defined by blue and white.
+              {subtitle}
             </p>
           </div>
         </section>
@@ -93,10 +101,10 @@ export default function HeltheeProjectContent() {
         <section className="bg-mangrove-50 border-b border-mangrove-100">
           <div className="max-w-6xl mx-auto px-6 lg:px-16 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {[
-              { label: "Client", value: "Helthee Care Clinic" },
+              { label: "Client", value: clientName },
               { label: "Industry", value: "Healthcare / Clinic" },
               { label: "Services", value: "Branding · Website" },
-              { label: "Identity", value: "ECG Wordmark · Magenta" },
+              { label: "Year", value: year },
             ].map(({ label, value }) => (
               <div key={label}>
                 <p className="text-[10px] uppercase tracking-widest text-mangrove-800/45 font-semibold mb-1">{label}</p>
@@ -115,7 +123,7 @@ export default function HeltheeProjectContent() {
                 Designing a clinical brand that feels warm, modern and immediately trustworthy.
               </h2>
               <p className="text-mangrove-800/65 leading-relaxed mb-4">
-                Helthee Care Clinic needed a brand that broke from the generic blue-and-white healthcare aesthetic without losing clinical credibility. The brief called for an identity that could carry across stationery, medical labelling and pharmaceutical packaging — all touchpoints where the brand had to signal both care and precision.
+                {overview}
               </p>
               <p className="text-mangrove-800/55 leading-relaxed text-sm">
                 The resulting identity centres on a bespoke ECG-integrated wordmark — the pulse line woven directly into the letterform — set in a distinctive magenta that reads approachable and confident. Applied across business stationery, product labels and pharmaceutical packaging, the brand holds up at every scale.
@@ -125,7 +133,7 @@ export default function HeltheeProjectContent() {
             <Reveal>
               <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold block mb-4">Deliverables</span>
               <ul className="space-y-2.5">
-                {deliverables.map((d) => (
+                {servicesList.map((d) => (
                   <li key={d} className="flex items-center gap-3 text-sm text-mangrove-800/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-mangrove-accent shrink-0" />
                     {d}

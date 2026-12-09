@@ -8,7 +8,7 @@ use App\Models\PortfolioProject;
 class PortfolioProjectApiController extends Controller
 {
     /**
-     * List active portfolio projects, grouped for the Creative work grid.
+     * List active portfolio projects for the Creative work grid.
      * GET /api/portfolio-projects
      */
     public function index()
@@ -22,5 +22,27 @@ class PortfolioProjectApiController extends Controller
             ]);
 
         return response()->json(['data' => $projects]);
+    }
+
+    /**
+     * Return case study content for a single project by slug.
+     * GET /api/portfolio-projects/{slug}
+     */
+    public function show(string $slug)
+    {
+        $project = PortfolioProject::where('slug', $slug)
+            ->where('is_active', true)
+            ->first([
+                'id', 'title', 'category', 'slug', 'subtitle', 'overview',
+                'services_provided', 'client_name', 'year',
+                'hero_image', 'gallery_images',
+                'meta_title', 'meta_description', 'focus_keyword', 'og_image',
+            ]);
+
+        if (!$project) {
+            return response()->json(['data' => null], 404);
+        }
+
+        return response()->json(['data' => $project]);
     }
 }

@@ -23,6 +23,7 @@ Route::get('/blog-posts/{division}/{slug}', [BlogPostApiController::class, 'show
 Route::get('/services', [ServiceApiController::class, 'index']);
 Route::get('/services/{division}/{slug}', [ServiceApiController::class, 'show']);
 Route::get('/portfolio-projects', [PortfolioProjectApiController::class, 'index']);
+Route::get('/portfolio-projects/{slug}', [PortfolioProjectApiController::class, 'show']);
 
 Route::get('/settings', [SiteSettingApiController::class, 'index']);
 Route::get('/seo-integrations', [SiteSettingApiController::class, 'seoIntegrations']);

@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import DivisionHeader from "@/components/DivisionHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "./Reveal";
+import type { PortfolioCmsData } from "@/components/StrandbioProjectContent";
 
-const deliverables = [
+const defaultDeliverables = [
   "Logo Design",
   "Brand Identity System",
   "Colour Palette & Typography",
@@ -15,7 +16,14 @@ const deliverables = [
   "Social Media Direction",
 ];
 
-export default function HolidayBasketProjectContent() {
+export default function HolidayBasketProjectContent({ cmsData }: { cmsData?: PortfolioCmsData }) {
+  const subtitle = cmsData?.subtitle ?? "A travel-inspired logo and digital marketing strategy for a gifting brand — a playful identity that combines wanderlust with warmth.";
+  const overview = cmsData?.overview ?? "The Holiday Basket needed a visual identity that captured the joy of travel and gift-giving in equal measure. The brief called for a logo that could work across digital channels, packaging and print — instantly recognisable and brimming with personality.";
+  const servicesList = cmsData?.services_provided
+    ? cmsData.services_provided.split(/[·,]/).map((s) => s.trim()).filter(Boolean)
+    : defaultDeliverables;
+  const clientName = cmsData?.client_name ?? "The Holiday Basket";
+  const year = cmsData?.year ?? "2024";
   return (
     <div className="bg-white text-mangrove-900 antialiased overflow-x-clip">
       <DivisionHeader division="creative" />
@@ -65,7 +73,7 @@ export default function HolidayBasketProjectContent() {
               className="text-white/55 text-lg sm:text-xl max-w-2xl"
               style={{ animation: "wordRise 0.7s cubic-bezier(0.22,1,0.36,1) 760ms both" }}
             >
-              A travel-inspired logo and digital marketing strategy for a gifting brand — a playful identity that combines wanderlust with warmth.
+              {subtitle}
             </p>
           </div>
         </section>
@@ -74,10 +82,10 @@ export default function HolidayBasketProjectContent() {
         <section className="bg-mangrove-50 border-b border-mangrove-100">
           <div className="max-w-6xl mx-auto px-6 lg:px-16 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {[
-              { label: "Client", value: "The Holiday Basket" },
+              { label: "Client", value: clientName },
               { label: "Industry", value: "Travel Gifts & Experiences" },
               { label: "Services", value: "Logo · Digital Marketing" },
-              { label: "Identity", value: "HB Monogram · Aeroplane" },
+              { label: "Year", value: year },
             ].map(({ label, value }) => (
               <div key={label}>
                 <p className="text-[10px] uppercase tracking-widest text-mangrove-800/45 font-semibold mb-1">{label}</p>
@@ -96,7 +104,7 @@ export default function HolidayBasketProjectContent() {
                 Building a brand identity and go-to-market strategy for a travel gifting concept.
               </h2>
               <p className="text-mangrove-800/65 leading-relaxed mb-4">
-                The Holiday Basket needed a visual identity that captured the joy of travel and gift-giving in equal measure. The brief called for a logo that could work across digital channels, packaging and print — instantly recognisable and brimming with personality.
+                {overview}
               </p>
               <p className="text-mangrove-800/55 leading-relaxed text-sm">
                 The resulting mark pairs a bold "HB" monogram with an aeroplane motif and dashed flight-path arc, set in a palette of mint (#45c2cd), royal blue (#3161ad) and sky blue (#1c96d2). Alongside the logo, we developed a digital marketing strategy that defined the brand's tone of voice, audience targeting and content approach for launch.
@@ -106,7 +114,7 @@ export default function HolidayBasketProjectContent() {
             <Reveal>
               <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold block mb-4">Deliverables</span>
               <ul className="space-y-2.5">
-                {deliverables.map((d) => (
+                {servicesList.map((d) => (
                   <li key={d} className="flex items-center gap-3 text-sm text-mangrove-800/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-mangrove-accent shrink-0" />
                     {d}

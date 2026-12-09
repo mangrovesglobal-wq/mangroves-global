@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import DivisionHeader from "@/components/DivisionHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "./Reveal";
+import type { PortfolioCmsData } from "@/components/StrandbioProjectContent";
 
-const deliverables = [
+const defaultDeliverables = [
   "Brand Strategy & Naming",
   "Visual Identity System",
   "Product Label Design",
@@ -15,7 +16,14 @@ const deliverables = [
   "Business Stationery",
 ];
 
-export default function EttaraProjectContent() {
+export default function EttaraProjectContent({ cmsData }: { cmsData?: PortfolioCmsData }) {
+  const subtitle = cmsData?.subtitle ?? "A premium brand identity for a natural essential oils range — built on the quiet confidence of deep forest green, silver and gold.";
+  const overview = cmsData?.overview ?? "Ettara — \"Yours Naturally\" — needed to feel worthy of the shelf it would sit on. The brand had to signal purity, craftsmanship and premium quality at every touchpoint: the product label, the gift box, the business card.";
+  const servicesList = cmsData?.services_provided
+    ? cmsData.services_provided.split(/[·,]/).map((s) => s.trim()).filter(Boolean)
+    : defaultDeliverables;
+  const clientName = cmsData?.client_name ?? "Ettara";
+  const year = cmsData?.year ?? "2023";
   return (
     <div className="bg-white text-mangrove-900 antialiased overflow-x-clip">
       <DivisionHeader division="creative" />
@@ -65,7 +73,7 @@ export default function EttaraProjectContent() {
               className="text-white/55 text-lg sm:text-xl max-w-2xl"
               style={{ animation: "wordRise 0.7s cubic-bezier(0.22,1,0.36,1) 760ms both" }}
             >
-              A premium brand identity for a natural essential oils range — built on the quiet confidence of deep forest green, silver and gold.
+              {subtitle}
             </p>
           </div>
         </section>
@@ -74,10 +82,10 @@ export default function EttaraProjectContent() {
         <section className="bg-mangrove-50 border-b border-mangrove-100">
           <div className="max-w-6xl mx-auto px-6 lg:px-16 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {[
-              { label: "Client", value: "Ettara" },
+              { label: "Client", value: clientName },
               { label: "Category", value: "Natural Wellness / Oils" },
               { label: "Services", value: "Branding · Packaging" },
-              { label: "Identity", value: "Forest Green · Gold · Black" },
+              { label: "Year", value: year },
             ].map(({ label, value }) => (
               <div key={label}>
                 <p className="text-[10px] uppercase tracking-widest text-mangrove-800/45 font-semibold mb-1">{label}</p>
@@ -96,7 +104,7 @@ export default function EttaraProjectContent() {
                 Designing a brand identity as premium as the product inside the bottle.
               </h2>
               <p className="text-mangrove-800/65 leading-relaxed mb-4">
-                Ettara — "Yours Naturally" — needed to feel worthy of the shelf it would sit on. The brand had to signal purity, craftsmanship and premium quality at every touchpoint: the product label, the gift box, the business card.
+                {overview}
               </p>
               <p className="text-mangrove-800/55 leading-relaxed text-sm">
                 The resulting identity uses a deep forest green grounded in nature, with gold and silver foil accents that speak to luxury without shouting it. The custom wordmark is set at a slight angle — an intentional detail that adds energy to what could otherwise read as stiff — applied with silver foil on matte black stationery and clean white typography on the deep green bottle label and packaging.
@@ -106,7 +114,7 @@ export default function EttaraProjectContent() {
             <Reveal>
               <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold block mb-4">Deliverables</span>
               <ul className="space-y-2.5">
-                {deliverables.map((d) => (
+                {servicesList.map((d) => (
                   <li key={d} className="flex items-center gap-3 text-sm text-mangrove-800/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-mangrove-accent shrink-0" />
                     {d}
