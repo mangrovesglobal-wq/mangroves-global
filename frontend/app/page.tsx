@@ -47,23 +47,13 @@ const companies = [
   },
 ] as const;
 
-const insights = [
-  {
-    division: "Trading",
-    headline: "Understanding the journey from source to market.",
-    href: "/trading/blog",
-  },
-  {
-    division: "Logistics",
-    headline: "What connected supply chains really mean.",
-    href: "/logistics/blog",
-  },
-  {
-    division: "Digital",
-    headline: "Building brands for a connected market.",
-    href: "/creative/blog",
-  },
+const staticInsights = [
+  { division: "Trading", label: "Trading", headline: "How to find the purest green cardamom in UAE — a buyer's complete guide.", href: "/trading/blog/how-to-find-pure-green-cardamom-uae" },
+  { division: "Logistics", label: "Logistics", headline: "FCL or LCL? Choosing the right sea freight option for your India–UAE spice shipment.", href: "/logistics/blog/fcl-vs-lcl-sea-freight-india-uae-spice" },
+  { division: "Trading", label: "Trading", headline: "How Indian spice producers can build a UAE business without opening a Dubai office.", href: "/trading/blog/indian-spice-producers-uae-market-entry" },
 ];
+
+type BlogCard = { division: string; label: string; headline: string; href: string };
 
 export default async function HomePage() {
   const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://api.mangrovesglobal.com";
@@ -75,6 +65,25 @@ export default async function HomePage() {
       if (data?.hero?.image) cmsHeroImage = `${API_BASE}${data.hero.image}`;
     }
   } catch { /* fall back to static image */ }
+
+  let insights: BlogCard[] = staticInsights;
+  try {
+    const [tradingRes, logisticsRes] = await Promise.all([
+      fetch(`${API_BASE}/api/blog-posts?division=trading`, { next: { revalidate: 300 } }),
+      fetch(`${API_BASE}/api/blog-posts?division=logistics`, { next: { revalidate: 300 } }),
+    ]);
+    const tradingPosts = tradingRes.ok ? (await tradingRes.json()).data ?? [] : [];
+    const logisticsPosts = logisticsRes.ok ? (await logisticsRes.json()).data ?? [] : [];
+    const merged: BlogCard[] = [
+      ...tradingPosts.slice(0, 2).map((p: { title: string; slug: string }) => ({
+        division: "trading", label: "Trading", headline: p.title, href: `/trading/blog/${p.slug}`,
+      })),
+      ...logisticsPosts.slice(0, 1).map((p: { title: string; slug: string }) => ({
+        division: "logistics", label: "Logistics", headline: p.title, href: `/logistics/blog/${p.slug}`,
+      })),
+    ];
+    if (merged.length === 3) insights = merged;
+  } catch { /* use static fallback */ }
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -328,17 +337,24 @@ export default async function HomePage() {
         {/* INSIGHTS */}
         <section className="py-20 sm:py-28 px-6 lg:px-16 bg-mangrove-50 border-y border-mangrove-100">
           <div className="max-w-6xl mx-auto">
-            <Reveal className="max-w-xl mb-14">
-              <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold">Insights</span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-mangrove-900 mt-3">Ideas From Our Connected World.</h2>
+            <Reveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
+              <div>
+                <span className="text-mangrove-accent text-xs uppercase tracking-widest font-semibold">Insights</span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-mangrove-900 mt-3">Ideas From Our Connected World.</h2>
+                <p className="text-mangrove-800/60 text-sm leading-relaxed mt-3 max-w-md">Guides for UAE buyers, Indian exporters and anyone navigating the India–UAE trade route.</p>
+              </div>
+              <div className="flex gap-4 shrink-0">
+                <Link href="/trading/blog" className="text-xs uppercase tracking-widest font-semibold text-mangrove-800/50 hover:text-mangrove-accent transition-colors">Trading Blog →</Link>
+                <Link href="/logistics/blog" className="text-xs uppercase tracking-widest font-semibold text-mangrove-800/50 hover:text-mangrove-accent transition-colors">Logistics Blog →</Link>
+              </div>
             </Reveal>
             <div className="grid sm:grid-cols-3 gap-6">
-              {insights.map((i, idx) => (
-                <Reveal key={i.division} delay={idx * 80}>
-                <Link href={i.href} className="group block p-6 rounded-2xl border border-mangrove-100 bg-white hover:border-mangrove-accent/50 transition-colors">
-                  <span className="text-xs uppercase tracking-widest font-semibold text-mangrove-accent">{i.division}</span>
+              {insights.map((item, idx) => (
+                <Reveal key={item.href} delay={idx * 80}>
+                <Link href={item.href} className="group block p-6 rounded-2xl border border-mangrove-100 bg-white hover:border-mangrove-accent/50 hover:shadow-md transition-all duration-300">
+                  <span className="text-xs uppercase tracking-widest font-semibold text-mangrove-accent">{item.label}</span>
                   <p className="font-serif text-lg font-semibold text-mangrove-900 mt-3 mb-4 leading-snug group-hover:text-mangrove-accent transition-colors">
-                    {i.headline}
+                    {item.headline}
                   </p>
                   <span className="text-xs uppercase tracking-widest font-semibold text-mangrove-800/40 group-hover:text-mangrove-900 transition-colors">
                     Read More →
