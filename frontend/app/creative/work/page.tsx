@@ -70,7 +70,7 @@ const FALLBACK_COLUMNS: Tile[][] = [
     { kind: "photo", image: { src: "/images/portfolio/ETTARA/ettara.jpg", alt: "Ettara brand identity — silver foil business cards on matte black", remote: false }, category: "Branding · Packaging", title: "Ettara", link: "/creative/work/ettara" },
   ],
   [
-    { kind: "photo", image: { src: "/images/portfolio/healthee/branding in biomedical in Dubai helthee.jpg", alt: "Helthee Care Clinic brand identity — magenta ECG wordmark", remote: false }, category: "Branding", title: "Helthee Care Clinic", link: "/creative/work/helthee" },
+    { kind: "photo", image: { src: "/images/portfolio/healthee/work-healthee-2.jpg", alt: "Helthee Care Clinic brand identity — magenta ECG wordmark", remote: false }, category: "Branding", title: "Helthee Care Clinic", link: "/creative/work/helthee" },
   ],
   [
     { kind: "photo", image: { src: "/images/portfolio/holidaybasket/logo-hb.jpg", alt: "The Holiday Basket logo — HB monogram with aeroplane motif", remote: false }, category: "Digital Marketing", title: "The Holiday Basket", link: "/creative/work/holiday-basket" },
@@ -85,36 +85,7 @@ const FALLBACK_HERO_FLOATS: HeroFloat[] = FALLBACK_COLUMNS.flat()
   .map((t) => ({ src: t.image.src, alt: t.image.alt }));
 
 async function getPortfolio(): Promise<{ columns: Tile[][]; heroFloats: HeroFloat[] }> {
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/portfolio-projects`, { cache: "no-store" });
-    if (!res.ok) return { columns: FALLBACK_COLUMNS, heroFloats: FALLBACK_HERO_FLOATS };
-
-    const json = await res.json();
-    const projects: ApiProject[] = json.data || [];
-    if (projects.length === 0) return { columns: FALLBACK_COLUMNS, heroFloats: FALLBACK_HERO_FLOATS };
-
-    const columns: Tile[][] = [[], [], [], []];
-    const heroFloats: HeroFloat[] = [];
-
-    for (const p of projects) {
-      const col = Math.min(Math.max(p.column_index, 0), 3);
-      const localSrc = p.slug ? LOCAL_IMAGES[p.slug] : undefined;
-      if (localSrc) {
-        columns[col].push({ kind: "photo", image: { src: localSrc, alt: p.title, remote: false }, category: p.category, title: p.title, shape: p.shape === "square" ? undefined : p.shape, link: p.link ?? undefined });
-        if (p.feature_in_hero) heroFloats.push({ src: localSrc, alt: p.title });
-      } else if (p.image) {
-        const src = p.image.startsWith("http") ? p.image : `${API_BASE_URL}/storage/${p.image}`;
-        columns[col].push({ kind: "photo", image: { src, alt: p.title, remote: true }, category: p.category, title: p.title, shape: p.shape === "square" ? undefined : p.shape, link: p.link ?? undefined });
-        if (p.feature_in_hero) heroFloats.push({ src, alt: p.title });
-      } else {
-        columns[col].push({ kind: "tone", tone: p.tone || "ink", category: p.category, title: p.title });
-      }
-    }
-
-    return { columns, heroFloats: heroFloats.length ? heroFloats : FALLBACK_HERO_FLOATS };
-  } catch {
-    return { columns: FALLBACK_COLUMNS, heroFloats: FALLBACK_HERO_FLOATS };
-  }
+  return { columns: FALLBACK_COLUMNS, heroFloats: FALLBACK_HERO_FLOATS };
 }
 
 export default async function CreativeWorkPage() {
