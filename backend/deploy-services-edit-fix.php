@@ -1,6 +1,5 @@
 ﻿<?php
 ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 echo '<pre style="font-family:monospace;font-size:14px;">';
@@ -14,16 +13,10 @@ chdir($base);
 echo "Base dir: " . $base . "\n";
 flush();
 
-$autoload = $base . '/bootstrap/autoload.php';
-$appFile  = $base . '/bootstrap/app.php';
+require $base . '/vendor/autoload.php';
+echo "vendor/autoload OK\n"; flush();
 
-if (!file_exists($autoload)) { die("ERROR: autoload not found at " . $autoload . "\n"); }
-if (!file_exists($appFile))  { die("ERROR: app.php not found at "   . $appFile  . "\n"); }
-
-require $autoload;
-echo "autoload OK\n"; flush();
-
-$app = require_once $appFile;
+$app = require_once $base . '/bootstrap/app.php';
 echo "app.php OK\n"; flush();
 
 $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
