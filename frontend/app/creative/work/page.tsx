@@ -43,6 +43,7 @@ type ApiProject = {
   id: number;
   title: string;
   category: string;
+  slug: string | null;
   image: string | null;
   tone: "ink" | "teal" | "gold" | "sand" | null;
   shape: "square" | "tall" | "wide";
@@ -50,6 +51,15 @@ type ApiProject = {
   sort_order: number;
   link: string | null;
   feature_in_hero: boolean;
+};
+
+// Local images for known projects — these always take priority over DB values
+const LOCAL_IMAGES: Record<string, string> = {
+  "strandbio":      "/images/portfolio/strandbio/01.jpg",
+  "ettara":         "/images/portfolio/ETTARA/ettara.jpg",
+  "helthee":        "/images/portfolio/healthee/work-healthee-2.jpg",
+  "holiday-basket": "/images/portfolio/holidaybasket/logo-hb.jpg",
+  "zaincart":       "/images/portfolio/Zaincart/work-zain-1.jpg",
 };
 
 type HeroFloat = { src: string; alt: string };
@@ -88,16 +98,13 @@ async function getPortfolio(): Promise<{ columns: Tile[][]; heroFloats: HeroFloa
 
     for (const p of projects) {
       const col = Math.min(Math.max(p.column_index, 0), 3);
-      if (p.image) {
-        const FRONTEND_ORIGIN = "https://www.mangrovesglobal.com";
-        const isLocal = p.image.startsWith(FRONTEND_ORIGIN + "/");
-        const src = isLocal
-          ? p.image.slice(FRONTEND_ORIGIN.length)
-          : p.image.startsWith("http")
-          ? p.image
-          : `${API_BASE_URL}/storage/${p.image}`;
-        const remote = !isLocal && p.image.startsWith("http");
-        columns[col].push({ kind: "photo", image: { src, alt: p.title, remote }, category: p.category, title: p.title, shape: p.shape === "square" ? undefined : p.shape });
+      const localSrc = p.slug ? LOCAL_IMAGES[p.slug] : undefined;
+      if (localSrc) {
+        columns[col].push({ kind: "photo", image: { src: localSrc, alt: p.title, remote: false }, category: p.category, title: p.title, shape: p.shape === "square" ? undefined : p.shape, link: p.link ?? undefined });
+        if (p.feature_in_hero) heroFloats.push({ src: localSrc, alt: p.title });
+      } else if (p.image) {
+        const src = p.image.startsWith("http") ? p.image : `${API_BASE_URL}/storage/${p.image}`;
+        columns[col].push({ kind: "photo", image: { src, alt: p.title, remote: true }, category: p.category, title: p.title, shape: p.shape === "square" ? undefined : p.shape, link: p.link ?? undefined });
         if (p.feature_in_hero) heroFloats.push({ src, alt: p.title });
       } else {
         columns[col].push({ kind: "tone", tone: p.tone || "ink", category: p.category, title: p.title });

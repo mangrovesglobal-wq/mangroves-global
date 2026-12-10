@@ -17,7 +17,7 @@ class PortfolioProjectApiController extends Controller
             ->orderBy('column_index')
             ->orderBy('sort_order')
             ->get([
-                'id', 'title', 'category', 'image', 'tone', 'shape',
+                'id', 'title', 'category', 'slug', 'image', 'tone', 'shape',
                 'column_index', 'sort_order', 'link', 'feature_in_hero',
             ]);
 
