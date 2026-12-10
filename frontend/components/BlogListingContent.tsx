@@ -75,7 +75,7 @@ export default function BlogListingContent({
   const gridPosts = activeFilter === "all" ? posts.slice(1) : allFiltered.slice(1);
 
   function img(path: string | null) {
-    return path ? `${apiBase}/storage/${path}` : null;
+    return path ? (path.startsWith("http") ? path : `${apiBase}/storage/${path}`) : null;
   }
 
   return (
