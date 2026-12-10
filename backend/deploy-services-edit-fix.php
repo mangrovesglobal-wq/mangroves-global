@@ -1,14 +1,34 @@
 ﻿<?php
-// One-shot deploy: services Quill editor fix (edit.blade.php + create.blade.php)
-// Upload to public_html/api/public/, visit once, then DELETE immediately.
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+echo '<pre style="font-family:monospace;font-size:14px;">';
+echo "Starting deploy-services-edit-fix.php\n\n";
+flush();
 
 set_time_limit(120);
-chdir(dirname(__DIR__));
 
-require __DIR__ . '/../bootstrap/autoload.php';
-$app = require_once __DIR__ . '/../bootstrap/app.php';
+$base = dirname(__DIR__);
+chdir($base);
+echo "Base dir: " . $base . "\n";
+flush();
+
+$autoload = $base . '/bootstrap/autoload.php';
+$appFile  = $base . '/bootstrap/app.php';
+
+if (!file_exists($autoload)) { die("ERROR: autoload not found at " . $autoload . "\n"); }
+if (!file_exists($appFile))  { die("ERROR: app.php not found at "   . $appFile  . "\n"); }
+
+require $autoload;
+echo "autoload OK\n"; flush();
+
+$app = require_once $appFile;
+echo "app.php OK\n"; flush();
+
 $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
 $kernel->bootstrap();
+echo "bootstrap OK\n\n"; flush();
 
 $results = [];
 
@@ -18,7 +38,7 @@ $editPath = resource_path('views/services/edit.blade.php');
 if (file_put_contents($editPath, $editContent) !== false) {
     $results[] = 'OK  services/edit.blade.php';
 } else {
-    $results[] = 'ERR services/edit.blade.php — write failed';
+    $results[] = 'ERR services/edit.blade.php — write failed (check permissions)';
 }
 
 // 2. Write services/create.blade.php
@@ -27,7 +47,7 @@ $createPath = resource_path('views/services/create.blade.php');
 if (file_put_contents($createPath, $createContent) !== false) {
     $results[] = 'OK  services/create.blade.php';
 } else {
-    $results[] = 'ERR services/create.blade.php — write failed';
+    $results[] = 'ERR services/create.blade.php — write failed (check permissions)';
 }
 
 // 3. Clear caches
@@ -40,8 +60,6 @@ Artisan::call('cache:clear');  $results[] = 'cache:clear done';
 @unlink(__FILE__);
 $results[] = 'deploy script deleted';
 
-echo '<pre style="font-family:monospace;font-size:14px;">';
-echo "=== deploy-services-edit-fix.php ===\n\n";
 foreach ($results as $line) { echo $line . "\n"; }
 echo "\nDone at " . date('Y-m-d H:i:s') . " UTC.\n";
 echo '</pre>';
