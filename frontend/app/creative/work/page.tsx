@@ -89,8 +89,15 @@ async function getPortfolio(): Promise<{ columns: Tile[][]; heroFloats: HeroFloa
     for (const p of projects) {
       const col = Math.min(Math.max(p.column_index, 0), 3);
       if (p.image) {
-        const src = p.image.startsWith("http") ? p.image : `${API_BASE_URL}/storage/${p.image}`;
-        columns[col].push({ kind: "photo", image: { src, alt: p.title, remote: true }, category: p.category, title: p.title, shape: p.shape === "square" ? undefined : p.shape });
+        const FRONTEND_ORIGIN = "https://www.mangrovesglobal.com";
+        const isLocal = p.image.startsWith(FRONTEND_ORIGIN + "/");
+        const src = isLocal
+          ? p.image.slice(FRONTEND_ORIGIN.length)
+          : p.image.startsWith("http")
+          ? p.image
+          : `${API_BASE_URL}/storage/${p.image}`;
+        const remote = !isLocal && p.image.startsWith("http");
+        columns[col].push({ kind: "photo", image: { src, alt: p.title, remote }, category: p.category, title: p.title, shape: p.shape === "square" ? undefined : p.shape });
         if (p.feature_in_hero) heroFloats.push({ src, alt: p.title });
       } else {
         columns[col].push({ kind: "tone", tone: p.tone || "ink", category: p.category, title: p.title });
