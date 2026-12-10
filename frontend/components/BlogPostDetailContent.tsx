@@ -66,6 +66,340 @@ const DIVISION_META: Record<string, { label: string; listHref: string; backLabel
   creative:  { label: "Creative",  listHref: "/creative/blog",  backLabel: "Creative Insights",  divHref: "/creative"  },
 };
 
+// ── Animated infographic components ──────────────────────────────────────────
+
+const GOLD = "#F2C94C";
+const DARK = "#1A2820";
+
+function AnimStyles() {
+  return (
+    <style>{`
+      @keyframes barGrow { from { width:0 } to { width:var(--bw) } }
+      @keyframes fadeUp  { from { opacity:0;transform:translateY(18px) } to { opacity:1;transform:translateY(0) } }
+      @keyframes dotMove { 0%{left:0%} 100%{left:calc(100% - 20px)} }
+      @keyframes stepIn  { from{opacity:0;transform:scale(.85)} to{opacity:1;transform:scale(1)} }
+      @keyframes ringFill{ from{stroke-dashoffset:var(--total)} to{stroke-dashoffset:var(--rem)} }
+      @keyframes pulseGold{ 0%,100%{box-shadow:0 0 0 0 #F2C94C55} 60%{box-shadow:0 0 0 10px #F2C94C00} }
+      .inf-bar { animation: barGrow .9s cubic-bezier(.4,0,.2,1) forwards; }
+      .inf-fu  { animation: fadeUp .6s ease forwards; }
+      .inf-si  { animation: stepIn .5s ease forwards; }
+    `}</style>
+  );
+}
+
+function CardamomGradeInfographic() {
+  const grades = [
+    { label:"Grade A  7mm+", pct:100, note:"Premium — highest aroma & price", color:GOLD },
+    { label:"Standard 6–7mm", pct:65,  note:"Commercial grade — food service", color:"#A0B4A8" },
+    { label:"FAQ  < 6mm",     pct:35,  note:"Processing & oleoresin extraction", color:"#C5C5BB" },
+  ];
+  return (
+    <div className="my-10 rounded-2xl border border-mangrove-100 overflow-hidden">
+      <AnimStyles />
+      <div className="bg-mangrove-900 px-6 py-4 flex items-center gap-3">
+        <span className="text-[9px] uppercase tracking-[.3em] font-semibold text-mangrove-accent">Visual Guide</span>
+        <span className="text-white text-sm font-serif font-semibold">Green Cardamom — Grade Comparison</span>
+      </div>
+      <div className="bg-mangrove-50 px-6 py-7 space-y-6">
+        {grades.map((g, i) => (
+          <div key={g.label} className="inf-fu" style={{ animationDelay:`${i*0.18}s`, opacity:0 }}>
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-xs font-semibold text-mangrove-900 font-mono">{g.label}</span>
+              <span className="text-[11px] text-mangrove-800/55">{g.note}</span>
+            </div>
+            <div className="h-3 bg-mangrove-100 rounded-full overflow-hidden">
+              <div
+                className="inf-bar h-full rounded-full"
+                style={{ ["--bw" as string]:`${g.pct}%`, width:0, background:g.color, animationDelay:`${i*0.18+0.1}s` }}
+              />
+            </div>
+          </div>
+        ))}
+        <p className="text-[11px] text-mangrove-800/40 pt-2">Bar width represents relative premium value and aroma intensity.</p>
+      </div>
+    </div>
+  );
+}
+
+function FclLclInfographic() {
+  return (
+    <div className="my-10 rounded-2xl border border-mangrove-100 overflow-hidden">
+      <AnimStyles />
+      <div className="bg-mangrove-900 px-6 py-4 flex items-center gap-3">
+        <span className="text-[9px] uppercase tracking-[.3em] font-semibold text-mangrove-accent">Visual Comparison</span>
+        <span className="text-white text-sm font-serif font-semibold">FCL vs LCL — At a Glance</span>
+      </div>
+      <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-mangrove-100 bg-white">
+        {[
+          { label:"FCL", sub:"Full Container Load", bg:GOLD, textCol:DARK, boxes:[{w:"100%",col:GOLD}], points:["Your cargo only","Sealed at origin","Faster clearance","12–15 CBM+"], badge:"Best for large volumes" },
+          { label:"LCL", sub:"Less than Container Load", bg:"#E8EDE8", textCol:DARK, boxes:[{w:"40%",col:"#A8C4B0"},{w:"30%",col:"#C4D4B0"},{w:"20%",col:"#D4E0C8"}], points:["Shared container","Deconsolidated at UAE","3–5 day extra on arrival","Under 10 CBM"], badge:"Best for small volumes" },
+        ].map((opt, i) => (
+          <div key={opt.label} className="p-6 inf-si" style={{ animationDelay:`${i*0.2}s`, opacity:0 }}>
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <span className="inline-block text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2" style={{ background:opt.bg, color:opt.textCol }}>{opt.label}</span>
+                <p className="text-sm font-semibold text-mangrove-900">{opt.sub}</p>
+              </div>
+            </div>
+            {/* Container visualisation */}
+            <div className="rounded-lg border-2 border-mangrove-200 h-14 flex items-center px-2 gap-1 mb-4 bg-mangrove-50 overflow-hidden">
+              {opt.boxes.map((b, bi) => (
+                <div key={bi} className="h-9 rounded" style={{ width:b.w, background:b.col, opacity:0.85, flexShrink:0 }} />
+              ))}
+            </div>
+            <ul className="space-y-1.5">
+              {opt.points.map(p => (
+                <li key={p} className="flex items-center gap-2 text-xs text-mangrove-800/70">
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background:GOLD }} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 text-[10px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full text-center" style={{ background:"#F2F8F4", color:DARK }}>{opt.badge}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CustomsStepsInfographic() {
+  const steps = [
+    { n:"01", title:"Pre-Arrival Docs", desc:"BL, CoO, Phyto submitted via eDAS before vessel docks" },
+    { n:"02", title:"Food Import Permit", desc:"Dubai Municipality approves within 1–3 working days" },
+    { n:"03", title:"Port Inspection", desc:"Random or first-shipment physical inspection & lab sample" },
+    { n:"04", title:"Duty & VAT", desc:"5% import duty + 5% VAT settled through customs broker" },
+    { n:"05", title:"Inland Delivery", desc:"Container moves by road — same-day for Dubai industrials" },
+  ];
+  return (
+    <div className="my-10 rounded-2xl border border-mangrove-100 overflow-hidden">
+      <AnimStyles />
+      <div className="bg-mangrove-900 px-6 py-4 flex items-center gap-3">
+        <span className="text-[9px] uppercase tracking-[.3em] font-semibold text-mangrove-accent">Process Flow</span>
+        <span className="text-white text-sm font-serif font-semibold">UAE Customs Clearance — 5 Steps</span>
+      </div>
+      <div className="bg-white px-6 py-7">
+        <div className="grid sm:grid-cols-5 gap-3">
+          {steps.map((s, i) => (
+            <div key={s.n} className="relative inf-fu" style={{ animationDelay:`${i*0.14}s`, opacity:0 }}>
+              {/* connector line */}
+              {i < steps.length - 1 && (
+                <div className="hidden sm:block absolute top-5 left-[calc(100%-4px)] w-full h-px bg-mangrove-100 z-0" style={{ left:"calc(100% + 6px)", width:"calc(100% - 12px)" }} />
+              )}
+              <div className="relative z-10 text-center">
+                <div className="w-10 h-10 rounded-full mx-auto flex items-center justify-center text-xs font-black mb-3" style={{ background:GOLD, color:DARK }}>{s.n}</div>
+                <p className="text-xs font-semibold text-mangrove-900 mb-1 leading-snug">{s.title}</p>
+                <p className="text-[10px] text-mangrove-800/50 leading-relaxed">{s.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-[11px] text-mangrove-800/40 mt-6 text-center">Total clearance time: 4–8 working days after vessel arrival, when documentation is complete.</p>
+      </div>
+    </div>
+  );
+}
+
+function SupplyChainInfographic() {
+  const stages = [
+    { icon:"🌿", label:"Kerala Farm",    time:"Day 1–7"   },
+    { icon:"⚙️", label:"Processing",    time:"Day 7–10"  },
+    { icon:"🚢", label:"Cochin Port",   time:"Day 10–12" },
+    { icon:"🌊", label:"Sea Freight",   time:"Day 12–26" },
+    { icon:"🏗️", label:"Jebel Ali",    time:"Day 26–32" },
+    { icon:"🏭", label:"Your Warehouse",time:"Day 32–36" },
+  ];
+  return (
+    <div className="my-10 rounded-2xl border border-mangrove-100 overflow-hidden">
+      <AnimStyles />
+      <div className="bg-mangrove-900 px-6 py-4 flex items-center gap-3">
+        <span className="text-[9px] uppercase tracking-[.3em] font-semibold text-mangrove-accent">Journey Map</span>
+        <span className="text-white text-sm font-serif font-semibold">Kerala to Dubai — Full Timeline</span>
+      </div>
+      <div className="bg-white px-6 py-7 overflow-x-auto">
+        <div className="min-w-[520px]">
+          {/* Track */}
+          <div className="relative h-2 bg-mangrove-100 rounded-full mb-6 mx-5">
+            <div className="h-full rounded-full" style={{ background:`linear-gradient(90deg, ${GOLD}, #A8C4B0)`, width:"100%" }} />
+            {/* Animated dot */}
+            <div
+              className="absolute top-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow-md"
+              style={{ background:GOLD, animation:"dotMove 3s ease-in-out infinite alternate", left:0 }}
+            />
+          </div>
+          <div className="grid gap-2" style={{ gridTemplateColumns:`repeat(${stages.length}, 1fr)` }}>
+            {stages.map((s, i) => (
+              <div key={s.label} className="text-center inf-fu" style={{ animationDelay:`${i*0.1}s`, opacity:0 }}>
+                <div className="text-xl mb-1">{s.icon}</div>
+                <p className="text-[11px] font-semibold text-mangrove-900 leading-tight">{s.label}</p>
+                <p className="text-[10px] text-mangrove-800/40 mt-0.5">{s.time}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="text-[11px] text-mangrove-800/40 mt-5 text-center">Indicative timeline from confirmed purchase order to UAE warehouse delivery.</p>
+      </div>
+    </div>
+  );
+}
+
+function IddukkiInfographic() {
+  const altitudes = [
+    { alt:"1,500m", quality:"Finest — highest essential oil", bar:100, label:"TGEB Equivalent" },
+    { alt:"900m",   quality:"Premium — excellent aroma",      bar:75,  label:"Grade A Bold" },
+    { alt:"600m",   quality:"Good — commercial grade",        bar:50,  label:"Standard" },
+  ];
+  return (
+    <div className="my-10 rounded-2xl border border-mangrove-100 overflow-hidden">
+      <AnimStyles />
+      <div className="bg-mangrove-900 px-6 py-4 flex items-center gap-3">
+        <span className="text-[9px] uppercase tracking-[.3em] font-semibold text-mangrove-accent">Origin Map</span>
+        <span className="text-white text-sm font-serif font-semibold">Altitude & Cardamom Quality — Idukki</span>
+      </div>
+      <div className="bg-mangrove-50 px-6 py-7">
+        <div className="space-y-5">
+          {altitudes.map((a, i) => (
+            <div key={a.alt} className="inf-fu" style={{ animationDelay:`${i*0.18}s`, opacity:0 }}>
+              <div className="flex items-center gap-3 mb-1.5">
+                <span className="text-xs font-black font-mono text-mangrove-accent w-16 shrink-0">{a.alt}</span>
+                <span className="text-xs text-mangrove-900 font-semibold">{a.quality}</span>
+                <span className="ml-auto text-[10px] text-mangrove-800/50">{a.label}</span>
+              </div>
+              <div className="h-2.5 bg-white border border-mangrove-100 rounded-full overflow-hidden">
+                <div
+                  className="inf-bar h-full rounded-full"
+                  style={{ ["--bw" as string]:`${a.bar}%`, width:0, background:`linear-gradient(90deg, ${GOLD}, #A8C4B0)`, animationDelay:`${i*0.18+0.12}s` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-[11px] text-mangrove-800/40 mt-6">Higher altitude = slower growth = denser essential oil concentration = stronger aroma and flavour.</p>
+      </div>
+    </div>
+  );
+}
+
+function WayanadInfographic() {
+  const grades = [
+    { label:"Tellicherry 500g/L+", pct:100, note:"TGEB — premium export grade" },
+    { label:"Malabar MG1 Garbled", pct:72,  note:"Commercial — food service" },
+    { label:"FAQ",                 pct:40,  note:"Processing & oleoresin" },
+  ];
+  return (
+    <div className="my-10 rounded-2xl border border-mangrove-100 overflow-hidden">
+      <AnimStyles />
+      <div className="bg-mangrove-900 px-6 py-4 flex items-center gap-3">
+        <span className="text-[9px] uppercase tracking-[.3em] font-semibold text-mangrove-accent">Grade Guide</span>
+        <span className="text-white text-sm font-serif font-semibold">Indian Black Pepper — Grade Comparison</span>
+      </div>
+      <div className="bg-mangrove-50 px-6 py-7 space-y-5">
+        {grades.map((g, i) => (
+          <div key={g.label} className="inf-fu" style={{ animationDelay:`${i*0.17}s`, opacity:0 }}>
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-xs font-semibold text-mangrove-900 font-mono">{g.label}</span>
+              <span className="text-[11px] text-mangrove-800/55">{g.note}</span>
+            </div>
+            <div className="h-3 bg-white border border-mangrove-100 rounded-full overflow-hidden">
+              <div
+                className="inf-bar h-full rounded-full"
+                style={{ ["--bw" as string]:`${g.pct}%`, width:0, background:g.pct===100?GOLD:"#A0B4A8", animationDelay:`${i*0.17+0.1}s` }}
+              />
+            </div>
+          </div>
+        ))}
+        <p className="text-[11px] text-mangrove-800/40 pt-1">Berry density (grams per litre) is the primary grade determinant for Indian black pepper.</p>
+      </div>
+    </div>
+  );
+}
+
+function DocsChecklistInfographic() {
+  const docs = [
+    { doc:"Phytosanitary Certificate", who:"India — Plant Quarantine Dept (DGFT)", critical:true },
+    { doc:"Certificate of Origin",     who:"India — DGFT or Export Inspection Council", critical:true },
+    { doc:"Commercial Invoice",        who:"Exporter", critical:true },
+    { doc:"Packing List",              who:"Exporter", critical:true },
+    { doc:"Bill of Lading / AWB",      who:"Freight Forwarder", critical:true },
+    { doc:"Lab Analysis Report",       who:"Accredited lab — aflatoxin, pesticide, moisture", critical:false },
+  ];
+  return (
+    <div className="my-10 rounded-2xl border border-mangrove-100 overflow-hidden">
+      <AnimStyles />
+      <div className="bg-mangrove-900 px-6 py-4 flex items-center gap-3">
+        <span className="text-[9px] uppercase tracking-[.3em] font-semibold text-mangrove-accent">Checklist</span>
+        <span className="text-white text-sm font-serif font-semibold">UAE Spice Import — Required Documents</span>
+      </div>
+      <div className="bg-white divide-y divide-mangrove-50">
+        {docs.map((d, i) => (
+          <div key={d.doc} className="flex items-start gap-4 px-6 py-4 inf-fu" style={{ animationDelay:`${i*0.1}s`, opacity:0 }}>
+            <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ background:GOLD }}>
+              <svg width="10" height="10" viewBox="0 0 12 10" fill="none" aria-hidden>
+                <path d="M1 5l3.5 3.5L11 1" stroke={DARK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-mangrove-900">{d.doc}</p>
+              <p className="text-[11px] text-mangrove-800/50 mt-0.5">{d.who}</p>
+            </div>
+            <span className="text-[9px] uppercase tracking-widest font-semibold px-2 py-1 rounded-full shrink-0" style={{ background:d.critical?"#FEF3C7":"#F0EDE8", color:d.critical?"#92400E":"#1A2820" }}>
+              {d.critical?"Required":"Recommended"}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SupplierTrustInfographic() {
+  const signs = [
+    { n:"1", title:"Names the Source",       desc:"District, estate, harvest season — not just 'India'" },
+    { n:"2", title:"Docs Are Standard",      desc:"Phyto, CoO, invoice — provided without being asked" },
+    { n:"3", title:"Samples First",          desc:"Sends a matching sample before any bulk commitment" },
+    { n:"4", title:"Proactive Updates",      desc:"BL received, vessel loaded, ETA confirmed — unprompted" },
+    { n:"5", title:"Owns the Whole Chain",   desc:"Source → export → freight → UAE clearance → handover" },
+  ];
+  return (
+    <div className="my-10 rounded-2xl border border-mangrove-100 overflow-hidden">
+      <AnimStyles />
+      <div className="bg-mangrove-900 px-6 py-4 flex items-center gap-3">
+        <span className="text-[9px] uppercase tracking-[.3em] font-semibold text-mangrove-accent">Due Diligence</span>
+        <span className="text-white text-sm font-serif font-semibold">5 Signs of a Reliable Indian Spice Supplier</span>
+      </div>
+      <div className="bg-white divide-y divide-mangrove-50">
+        {signs.map((s, i) => (
+          <div key={s.n} className="flex items-start gap-4 px-6 py-4 group hover:bg-mangrove-50 transition-colors inf-fu" style={{ animationDelay:`${i*0.1}s`, opacity:0 }}>
+            <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-black text-sm" style={{ background:GOLD, color:DARK }}>{s.n}</div>
+            <div>
+              <p className="text-sm font-semibold text-mangrove-900">{s.title}</p>
+              <p className="text-[11px] text-mangrove-800/55 mt-0.5 leading-relaxed">{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const INFOGRAPHIC_MAP: Record<string, React.ReactNode> = {
+  "how-to-find-pure-green-cardamom-uae":          <CardamomGradeInfographic />,
+  "how-to-trust-indian-spice-supplier-uae":       <SupplierTrustInfographic />,
+  "idukki-kerala-green-cardamom-story":           <IddukkiInfographic />,
+  "wayanad-black-pepper-premium-uae-market":      <WayanadInfographic />,
+  "uae-import-regulations-spices-guide":          <DocsChecklistInfographic />,
+  "fcl-vs-lcl-sea-freight-india-uae-spice":       <FclLclInfographic />,
+  "uae-customs-clearance-spice-importers-guide":  <CustomsStepsInfographic />,
+  "kerala-farm-dubai-warehouse-spices-supply-chain": <SupplyChainInfographic />,
+};
+
+function BlogInfographic({ slug }: { slug: string }) {
+  const block = INFOGRAPHIC_MAP[slug];
+  return block ? <div className="mt-10">{block}</div> : null;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+
 export default function BlogPostDetailContent({
   post,
   relatedPosts,
@@ -91,7 +425,11 @@ export default function BlogPostDetailContent({
     [post.tags],
   );
   const embedUrl = post.video_url ? getYouTubeEmbedUrl(post.video_url) : null;
-  const imgSrc   = post.featured_image ? `${apiBase}/storage/${post.featured_image}` : null;
+  const imgSrc   = post.featured_image
+    ? post.featured_image.startsWith("http")
+      ? post.featured_image
+      : `${apiBase}/storage/${post.featured_image}`
+    : null;
   const meta     = DIVISION_META[post.division] ?? DIVISION_META.trading;
 
   const publishDate = post.published_at
@@ -348,6 +686,9 @@ export default function BlogPostDetailContent({
               dangerouslySetInnerHTML={{ __html: contentWithIds }}
             />
 
+            {/* Animated infographic */}
+            <BlogInfographic slug={post.slug} />
+
             {/* Tags */}
             {tags.length > 0 && (
               <div className="mt-10 pt-8 border-t border-mangrove-100 flex flex-wrap gap-2">
@@ -513,7 +854,7 @@ export default function BlogPostDetailContent({
                     {rp.featured_image && (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
-                        src={`${apiBase}/storage/${rp.featured_image}`}
+                        src={rp.featured_image.startsWith("http") ? rp.featured_image : `${apiBase}/storage/${rp.featured_image}`}
                         alt={rp.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
