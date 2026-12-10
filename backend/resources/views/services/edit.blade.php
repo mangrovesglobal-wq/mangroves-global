@@ -152,7 +152,7 @@
                 </div>
                 <div>
                     <label class="block text-xs uppercase tracking-wider text-mangrove-800/60 mb-2">Block Content</label>
-                    <div id="editor-block-{{ $i }}" style="min-height: 180px;" class="bg-white border border-mangrove-100 rounded-xl">{!! old('block_' . $i . '_content', $service->{'block_' . $i . '_content'}) !!}</div>
+                    <div id="editor-block-{{ $i }}" style="min-height: 180px;" class="bg-white border border-mangrove-100 rounded-xl"></div>
                     <textarea name="block_{{ $i }}_content" id="input-block-{{ $i }}" style="display:none;">{{ old('block_' . $i . '_content', $service->{'block_' . $i . '_content'}) }}</textarea>
                 </div>
             </div>
@@ -332,6 +332,10 @@
                         modules: { toolbar: toolbarOptions },
                     });
                     var input = document.getElementById('input-block-' + index);
+                    var existing = (input.value || '').trim();
+                    if (existing) {
+                        quill.clipboard.dangerouslyPasteHTML(0, existing);
+                    }
                     var form = input.closest('form');
                     form.addEventListener('submit', function () {
                         input.value = quill.root.innerHTML;
