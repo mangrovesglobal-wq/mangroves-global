@@ -107,7 +107,7 @@ function buildServices(cmsServices?: CmsService[]) {
       num: String(i + 1).padStart(2, "0"),
       title: cms.name,
       slug: cms.slug,
-      icon: cms.icon || fb?.icon || "/images/icons/advertising-icon.png",
+      icon: (cms.icon?.startsWith("/") || cms.icon?.startsWith("http")) ? cms.icon : fb?.icon || "/images/icons/advertising-icon.png",
       tagline: fb?.tagline ?? cms.name,
       desc: cms.short_description || fb?.desc || "",
       offerings: fb?.offerings ?? [],
