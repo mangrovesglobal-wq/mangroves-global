@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef, FormEvent } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Check, CheckCircle2, AlertTriangle } from "lucide-react";
 import DivisionHeader from "@/components/DivisionHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -490,7 +489,8 @@ export default function CreativeServicesContent({ cmsServices }: { cmsServices?:
                 <span className="flex-1 h-px bg-mangrove-accent/20" />
               </div>
               <div className="flex items-center gap-2.5 mb-3">
-                <Image src={svc.icon} alt="" width={24} height={24} className="w-6 h-6 object-contain" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={svc.icon} alt="" className="w-6 h-6 object-contain" />
                 <span className="text-mangrove-accent text-xs font-semibold uppercase tracking-widest">{svc.title}</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-mangrove-900 leading-snug mb-3">
@@ -535,7 +535,8 @@ export default function CreativeServicesContent({ cmsServices }: { cmsServices?:
               <div className="relative z-10 flex flex-col items-center gap-3">
                 <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
                   style={{ background: "rgba(242,201,76,0.10)", border: "1px solid rgba(242,201,76,0.2)" }}>
-                  <Image src={svc.icon} alt={svc.title} width={40} height={40} className="w-10 h-10 object-contain" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={svc.icon} alt={svc.title} className="w-10 h-10 object-contain" />
                 </div>
                 <p className="text-[9px] uppercase tracking-[0.28em] text-center px-4" style={{ color: "rgba(242,201,76,0.45)" }}>
                   {svc.title}
