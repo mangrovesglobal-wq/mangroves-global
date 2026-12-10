@@ -86,7 +86,7 @@ const FALLBACK_HERO_FLOATS: HeroFloat[] = FALLBACK_COLUMNS.flat()
 
 async function getPortfolio(): Promise<{ columns: Tile[][]; heroFloats: HeroFloat[] }> {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/portfolio-projects`, { next: { revalidate: 60 } });
+    const res = await fetch(`${API_BASE_URL}/api/portfolio-projects`, { cache: "no-store" });
     if (!res.ok) return { columns: FALLBACK_COLUMNS, heroFloats: FALLBACK_HERO_FLOATS };
 
     const json = await res.json();
