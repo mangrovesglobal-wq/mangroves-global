@@ -89,7 +89,7 @@ async function getPortfolio(): Promise<{ columns: Tile[][]; heroFloats: HeroFloa
     for (const p of projects) {
       const col = Math.min(Math.max(p.column_index, 0), 3);
       if (p.image) {
-        const src = `${API_BASE_URL}/storage/${p.image}`;
+        const src = p.image.startsWith("http") ? p.image : `${API_BASE_URL}/storage/${p.image}`;
         columns[col].push({ kind: "photo", image: { src, alt: p.title, remote: true }, category: p.category, title: p.title, shape: p.shape === "square" ? undefined : p.shape });
         if (p.feature_in_hero) heroFloats.push({ src, alt: p.title });
       } else {
