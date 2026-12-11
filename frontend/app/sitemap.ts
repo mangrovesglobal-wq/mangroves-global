@@ -36,7 +36,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/trading/commodities`,                  lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
     { url: `${BASE}/trading/sourcing-supply`,              lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/trading/quality-assurance`,            lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/trading/become-a-partner`,             lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/trading/blog`,                         lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
     // Trading products
     { url: `${BASE}/trading/products/green-cardamom`,      lastModified: now, changeFrequency: "monthly", priority: 0.7 },
